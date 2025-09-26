@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Coffee Bot - Cleaning Schedule</title>
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<div class="container">
+		<header>
+			<h1>☕ Coffee Bot</h1>
+			<p>Who's cleaning the coffee machine today?</p>
+		</header>
+
+		<div class="main-content">
+			<div class="calendar-container">
+				<div class="calendar-header">
+					<button id="prevMonth" class="nav-btn">&lt;</button>
+					<h2 id="currentMonth"></h2>
+					<button id="nextMonth" class="nav-btn">&gt;</button>
+				</div>
+
+				<div class="calendar-grid">
+					<div class="day-header">Sun</div>
+					<div class="day-header">Mon</div>
+					<div class="day-header">Tue</div>
+					<div class="day-header">Wed</div>
+					<div class="day-header">Thu</div>
+					<div class="day-header">Fri</div>
+					<div class="day-header">Sat</div>
+				</div>
+
+				<div id="calendarDays" class="calendar-days"></div>
+			</div>
+
+			<div class="team-overview">
+				<h3>☕ Coffee Team</h3>
+				<div id="teamMembers" class="team-members"></div>
+				<p class="team-info">Team members can be managed in settings</p>
+
+				<div class="notice-board">
+					<h3>📝 Notice Board</h3>
+					<div class="input-group">
+						<input type="text" id="noticeInput" placeholder="Write a short notice..." maxlength="120">
+						<button id="addNotice">Post</button>
+					</div>
+					<div id="noticeList" class="notice-list"></div>
+				</div>
+			</div>
+		</div>
+
+		<div class="modal" id="nameModal">
+			<div class="modal-content">
+				<span class="close">&times;</span>
+				<h3 id="modalDate"></h3>
+				<p class="assignment-info">Only one person is needed for coffee cleaning per day. Adding a new person will replace the current assignment.</p>
+				<div class="input-group">
+					<div class="autocomplete-container">
+						<input type="text" id="nameInput" placeholder="Enter your name" maxlength="20" autocomplete="off">
+						<div id="nameSuggestions" class="suggestions-dropdown"></div>
+					</div>
+					<button id="addName">Assign</button>
+				</div>
+				<div id="assignedNames"></div>
+			</div>
+		</div>
+
+		<div class="modal" id="settingsModal">
+			<div class="modal-content">
+				<span class="close" id="closeSettings">&times;</span>
+				<h3>⚙️ Settings</h3>
+				<div class="settings-section">
+					<h4>Google Chat Webhook</h4>
+					<p>Get notifications when someone is assigned to clean the coffee machine</p>
+					<div class="input-group">
+						<input type="url" id="webhookUrl" placeholder="https://chat.googleapis.com/v1/spaces/..." maxlength="500">
+						<button id="testWebhook">Test</button>
+					</div>
+					<div id="webhookStatus"></div>
+				</div>
+				<div class="settings-section">
+					<h4>Daily Reminders</h4>
+					<label>
+						<input type="checkbox" id="dailyReminders"> Send daily reminders at 9:00 AM
+					</label>
+				</div>
+				<div class="settings-section">
+					<h4>Team Management</h4>
+					<p>Add or remove team members who can be assigned to coffee cleaning</p>
+					<div class="input-group">
+						<input type="text" id="teamMemberInput" placeholder="Enter team member name" maxlength="20">
+						<button id="addTeamMember">Add</button>
+					</div>
+					<div id="teamMembersList" class="team-members-list"></div>
+				</div>
+				<div class="settings-section">
+					<h4>Notification Settings</h4>
+					<label>
+						<input type="checkbox" id="notifyOnAssign"> Notify when someone is assigned
+					</label>
+					<br>
+					<label>
+						<input type="checkbox" id="notifyOnRemove"> Notify when someone is removed
+					</label>
+				</div>
+				<div class="button-group">
+					<button id="saveSettings" class="save-btn">Save Settings</button>
+					<button id="cancelSettings" class="cancel-btn">Cancel</button>
+				</div>
+			</div>
+		</div>
+
+		<button id="settingsBtn" class="settings-btn" title="Settings">⚙️</button>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>
